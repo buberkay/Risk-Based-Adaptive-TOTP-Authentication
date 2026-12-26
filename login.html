@@ -1,0 +1,149 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="Secure login system with adaptive authentication.">
+    <title>Sign In</title>
+    <link rel="stylesheet" href="css/style.css">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+</head>
+<body>
+    <main class="login-container">
+        <section class="welcome-section">
+            <div class="brand">
+                <span>Powered by Risk Based Authentication</span>
+            </div>
+            <div class="welcome-content">
+                <span class="welcome-label">SMARTER SECURITY</span>
+                <h1>Security that<br>adapts to you.</h1>
+                <p>
+                    A smarter authentication experience that
+                    protects your account with intelligent,
+                    risk-based security.
+                </p>
+                <div class="security-info">
+                    <div class="security-icon">
+                        <svg viewBox="0 0 24 24" fill="none"
+                             stroke="currentColor" stroke-width="1.8"
+                             stroke-linecap="round" stroke-linejoin="round">
+                            <path d="M12 22s8-4 8-11V5l-8-3-8 3v6c0 7 8 11 8 11z"/>
+                            <path d="m9 12 2 2 4-4"/>
+                        </svg>
+                    </div>
+                    <div>
+                        <strong>Adaptive Protection</strong>
+                        <span>Extra verification when it matters.</span>
+                    </div>
+                </div>
+            </div>
+            <div class="welcome-footer">
+                Secure authentication. Seamless experience.
+            </div>
+        </section>
+        <section class="form-section">
+            <div class="form-wrapper">
+                <div class="mobile-brand">
+                    <span>Powered by Risk Based Authentication</span>
+                </div>
+                <div class="form-heading">
+                    <h2>Sign in to your account</h2>
+                </div>
+                <form id="loginForm">
+                    <div class="form-group">
+                        <label for="username">Username or Email</label>
+                        <input
+                            type="text"
+                            id="username"
+                            name="username"
+                            placeholder="Enter your username or email"
+                            autocomplete="username"
+                            required
+                        >
+                    </div>
+                    <div class="form-group">
+                        <div class="label-row">
+                            <label for="password">Password</label>
+                        </div>
+                        <div class="password-wrapper">
+                            <input
+                                type="password"
+                                id="password"
+                                name="password"
+                                placeholder="Enter your password"
+                                autocomplete="current-password"
+                                required
+                            >
+                            <button
+                                type="button"
+                                id="togglePassword"
+                                class="toggle-password"
+                                aria-label="Show password"
+                            >
+                                <svg id="eyeIcon" viewBox="0 0 24 24"
+                                     fill="none" stroke="currentColor"
+                                     stroke-width="1.8"
+                                     stroke-linecap="round"
+                                     stroke-linejoin="round">
+                                    <path d="M2 12s3.5-7 10-7 10 7 10 7-3.5 7-10 7-10-7-10-7z"/>
+                                    <circle cx="12" cy="12" r="3"/>
+                                </svg>
+                            </button>
+                        </div>
+                    </div>
+                    <div class="form-options">
+                        <label class="remember-option">
+                            <input type="checkbox" id="rememberMe">
+                            <span>Remember me</span>
+                        </label>
+                    </div>
+                    <button type="submit" class="login-button">
+                        <span>Sign In</span>
+                        <svg viewBox="0 0 24 24" fill="none"
+                             stroke="currentColor" stroke-width="2"
+                             stroke-linecap="round" stroke-linejoin="round">
+                            <path d="M5 12h14"/>
+                            <path d="m12 5 7 7-7 7"/>
+                        </svg>
+                    </button>
+                    <p id="formMessage" class="form-message" role="alert"></p>
+                </form>
+                <form id="otpForm" hidden>
+                    <div class="form-group">
+                        <label for="otpCode">Authentication Code</label>
+                        <p class="otp-description">
+                            Enter the 6-digit code from your Google
+                            Authenticator app.
+                        </p>
+                        <input
+                            type="text"
+                            id="otpCode"
+                            name="otpCode"
+                            placeholder="000000"
+                            inputmode="numeric"
+                            autocomplete="one-time-code"
+                            maxlength="6"
+                            pattern="[0-9]{6}"
+                            required
+                        >
+                    </div>
+                    <button type="submit" class="login-button">
+                        <span>Verify Code</span>
+                    </button>
+                    <p id="otpMessage" class="form-message" role="alert"></p>
+                    <button type="button" id="backToLogin" class="back-button">
+                        Back to sign in
+                    </button>
+                </form>
+                <div class="signup-text">
+                    Don't have an account?
+                    <a href="#" id="registerLink">Create an account</a>
+                </div>
+            </div>
+        </section>
+    </main>
+    <script src="js/script.js"></script>
+</body>
+</html>
